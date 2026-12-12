@@ -136,6 +136,11 @@ section{padding:130px 0;position:relative}
 .price-panel .v{font-size:clamp(2.6rem,5vw,4rem);font-weight:500;letter-spacing:-.03em;margin-top:12px;font-variant-numeric:tabular-nums}
 .price-panel .v.hi{color:#8cc0ff}
 .price-panel .n{font-size:.95rem;color:rgba(255,255,255,.55);margin-top:6px}
+.price-panel{border-radius:26px 26px 0 0!important}
+.price-note{display:flex;align-items:center;gap:14px;padding:20px 28px;background:var(--ice);border-radius:0 0 26px 26px;border-top:3px solid var(--sky);font-size:1rem;line-height:1.55;color:var(--ink)}
+.price-note svg.lucide{width:26px;height:26px;flex-shrink:0;color:var(--blue)}
+.price-note b{font-weight:700;color:var(--blue)}
+.min-badge{display:inline-block;margin-left:10px;padding:4px 10px;border-radius:999px;background:#8cc0ff;color:var(--navy);font-size:.66rem;letter-spacing:.08em;vertical-align:middle}
 .channels-title{margin-top:80px;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .channels{display:grid;grid-template-columns:repeat(5,1fr);margin-top:20px;border-top:1px solid var(--line)}
 .channel{display:flex;align-items:center;gap:14px;padding:26px 0;font-weight:600;font-size:1.02rem;border-bottom:1px solid var(--line)}
@@ -189,6 +194,8 @@ footer{background:var(--navy);color:#fff;padding:70px 0 34px}
 .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px rgba(59,127,217,.12)}
 .fg textarea{min-height:100px;resize:vertical}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-min{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--blue);margin:2px 0 12px}
+.form-min svg.lucide{width:16px;height:16px}
 .submit{width:100%;justify-content:center;margin-top:6px;padding:16px}
 .sending{opacity:.6;pointer-events:none}
 .success{display:none;text-align:center;padding:30px 10px}
@@ -384,10 +391,11 @@ footer{background:var(--navy);color:#fff;padding:70px 0 34px}
       </div>
     </div>
     <div class="price-panel rv">
-      <div><div class="k">Precio de compra</div><div class="v">$<span id="pBuy">85</span></div><div class="n" id="pNote">por unidad · bidón 6 litros</div></div>
+      <div><div class="k">Precio de compra<span class="min-badge">Mín. 10 u.</span></div><div class="v">$<span id="pBuy">85</span></div><div class="n" id="pNote">por unidad · bidón 6 litros</div></div>
       <div><div class="k">Venta sugerida</div><div class="v">$<span id="pMin">99</span>–<span id="pMax">105</span></div><div class="n">al público</div></div>
       <div><div class="k">Tu ganancia</div><div class="v hi">$<span id="pGain">20</span></div><div class="n">hasta, por unidad</div></div>
     </div>
+    <div class="price-note rv"><i data-lucide="package-check"></i><div><b>Pedido mínimo: 10 bidones.</b> Los precios mayoristas se aplican únicamente a compras de 10 unidades o más por pedido.</div></div>
     <div class="channels-title rv">Ideal para</div>
     <div class="channels rv">
       <div class="channel"><i data-lucide="shopping-cart"></i>Supermercados</div>
@@ -470,7 +478,8 @@ footer{background:var(--navy);color:#fff;padding:70px 0 34px}
             <option>Oficina / Empresa</option><option>Distribuidor</option><option>Otro</option>
           </select>
         </div>
-        <div class="fg"><label>Mensaje</label><textarea name="mensaje" placeholder="Cantidad de bidones, formato (6 L / 10 L), zona de entrega..."></textarea></div>
+        <div class="fg"><label>Mensaje</label><textarea name="mensaje" placeholder="Cantidad de bidones (mínimo 10), formato (6 L / 10 L), zona de entrega..."></textarea></div>
+        <p class="form-min"><i data-lucide="info"></i>Pedido mínimo para precio mayorista: 10 bidones.</p>
         <button type="submit" class="btn btn-blue submit" id="submitBtn">Enviar mensaje</button>
       </form>
     </div>
